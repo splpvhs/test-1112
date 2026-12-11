@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test A - أسئلة تاريخية</title>
+    <!-- Tailwind CSS (Play CDN with Fallback & precompiler) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti CDN for victory celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300 antialiased font-sans">
+    
+    <!-- Hidden element that guarantees Tailwind Play CDN loads all required classes on startup without network or layout overhead -->
+    <div style="display: none; position: absolute; width: 0; height: 0; overflow: hidden; opacity: 0; pointer-events: none;" aria-hidden="true" id="tailwind-precompiler"
+         class="inline-flex flex-col items-center justify-center align-middle mx-1.5 leading-none text-center text-[0.85em] font-extrabold border-b border-current px-1 leading-normal pb-[1px] pt-[1px] bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800/80 p-3 p-3.5 p-4 p-5 sm:p-4 sm:p-5 sm:p-6 sm:p-8 md:p-12 rounded-[2rem] sm:rounded-[3rem] rounded-2xl flex flex-col gap-1.5 gap-2.5 gap-3 sm:gap-2 sm:gap-3 sm:gap-4 space-y-1 bg-rose-500 text-rose-500 dark:text-rose-400 text-xs uppercase bg-emerald-500 text-emerald-500 dark:text-emerald-400 text-base bg-blue-500 text-blue-500 dark:text-blue-400 bg-amber-500 text-amber-500 dark:text-amber-400 font-sans font-mono leading-tight leading-snug flex-row items-center justify-center gap-4 mb-2 mb-3 mb-4 mb-8 sm:mb-3 sm:mb-6 sm:mb-8 mt-3 mt-6 sm:mt-6 sm:mt-8 ml-2 mr-2 pl-2 pr-2 flex-1 block relative overflow-hidden text-slate-700 dark:text-slate-300 italic font-medium leading-relaxed bg-white/80 dark:bg-slate-800/80 border-2 border-slate-200 dark:border-slate-700 hover:border-amber-500 dark:hover:border-amber-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all text-xs font-bold shadow-md hover:scale-105 duration-200 shrink-0 select-none bg-emerald-50 dark:bg-emerald-950/30 dark:bg-emerald-900/30 border-emerald-500 text-emerald-700 dark:text-emerald-400 ring-4 ring-emerald-100 bg-rose-50 dark:bg-rose-950/30 dark:bg-rose-900/30 border-rose-500 text-rose-700 dark:text-rose-400 ring-rose-100 bg-emerald-500 dark:bg-emerald-600 text-white border-emerald-600 ring-rose-200 ring-emerald-200 bg-rose-500 dark:bg-rose-600 border-rose-600 opacity-40 border-slate-100 grayscale grid-cols-1 sm:grid-cols-2 text-left text-right card-flip card-inner is-flipped card-front card-back bg-white dark:bg-slate-900 border-2 border-slate-250 dark:border-slate-750 text-slate-200 text-slate-300 text-sky-300 hover:text-sky-200 text-blue-200 bg-blue-950/60 hover:bg-blue-900/80 border-blue-400/30 border-white/15 border-white/20 bg-white/95 dark:bg-slate-900/95 dark:bg-slate-900/90 text-slate-200/90 backdrop-blur-md backdrop-blur-sm drop-shadow-md drop-shadow-sm max-h-32 max-w-4xl gap-5 text-[12.5px] text-[13.5px] text-[15px] text-[17px] text-[19px] text-sm sm:text-sm sm:text-base md:text-lg text-lg sm:text-xl text-base sm:text-lg text-xl md:text-2xl z-20 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full ring-2 ring-emerald-200 dark:ring-emerald-900/60 ring-rose-200 dark:ring-rose-900/60 shadow-sm flex-wrap mb-6 max-w-lg mx-auto hover:scale-125">
+    </div>
+  
+    
+    <!-- Persistent Aurora Wave & Rising Stars Backdrop -->
+    <div id="aurora-bg-scene" class="aurora-scene" aria-hidden="true">
+        <canvas id="auroraCanvas"></canvas>
+    </div>
+  
+    
+    <!-- Top Global Interactive Header (Sound, Dark Mode, Print, Title, Exit) -->
+    
+    <div class="flex flex-col w-full relative z-20" id="html-header-wrapper">
+        
+    <div class="pre-header-bar w-full flex items-center justify-between border-b border-slate-100 dark:border-slate-800/60 pb-3 mb-2 shrink-0 gap-4">
+        <div class="flex items-center justify-start shrink-0 min-w-[50px]">
+            <img src="images/logo.png" alt="Logo" class="h-10 w-10 object-contain rounded-lg bg-white dark:bg-slate-900 p-1 shadow-sm cursor-pointer hover:scale-105 transition-transform" onclick="if (typeof view !== 'undefined' && view === 'selection') zoomImg('images/logo.png')" />
+        </div>
+        <div class="text-center flex-1">
+            <span class="pre-header-inst-name text-xs font-black uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400 font-sans">L&#039;espoir collège et lycée privés </span>
+        </div>
+        <div class="shrink-0 min-w-[50px]"></div>
+    </div>
+  
+        <header class="flex flex-row justify-between items-center mb-6 pt-2 border-b border-slate-200 dark:border-slate-800 pb-4 shrink-0 z-50 gap-4">
+            <div id="header-title-block" onclick="setView('selection')" class="cursor-pointer group flex-1 min-w-0">
+                <h1 class="text-lg sm:text-2xl font-black text-blue-600 dark:text-blue-400 group-hover:scale-105 transition-transform truncate">Test A - أسئلة تاريخية</h1>
+                <p class="text-[9px] sm:text-[10px] text-slate-400 font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] truncate" id="header-desc">Module interactif d'apprentissage</p>
+            </div>
+            
+            <!-- Global Action Controls (Sound, Music, Dark Mode, Print) -->
+            <div id="global-action-controls" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Music Control Group -->
+                <div class="music-control-group">
+                    <button id="music-toggle" type="button" class="music-btn music-btn-toggle" title="Musique d'ambiance (Lecture / Pause)" aria-label="Lecture / Pause musique">
+                        <span id="music-icon" class="inline-flex items-center justify-center">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                        </span>
+                    </button>
+                    <button id="music-next" type="button" class="music-btn music-btn-next" title="Morceau suivant" aria-label="Morceau suivant">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                    </button>
+                    <span id="music-track-info" class="music-track-pill hidden"></span>
+                </div>
+
+                <!-- Sound Effects Control with Slider Popup -->
+                <div class="relative">
+                    <button id="sound-toggle" class="p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 transition-all active:scale-90 flex items-center justify-center text-sm shadow-sm" title="Effets sonores">
+                        <span id="sound-icon">🔊</span>
+                    </button>
+                    <!-- Floating Volume Slider Popup -->
+                    <div id="sound-slider-popup" class="hidden absolute top-full right-0 rtl:right-auto rtl:left-0 mt-2 p-4 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 z-[9999] min-w-[200px] flex flex-col gap-3 font-sans" onclick="event.stopPropagation()">
+                        <div class="flex items-center justify-between text-xs font-black text-slate-700 dark:text-slate-200">
+                            <span id="sound-slider-label">Effets sonores</span>
+                            <span id="sound-volume-pct" class="font-mono text-blue-500">100%</span>
+                        </div>
+                        <input id="sound-volume-slider" type="range" min="0" max="100" value="100" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-600" />
+                        <div class="flex items-center justify-between pt-1 gap-2">
+                            <button id="sound-quick-mute-btn" type="button" class="text-[10px] font-bold uppercase tracking-wider text-slate-500 hover:text-rose-500 py-1 px-2 rounded-lg bg-slate-100 dark:bg-slate-800 transition-colors">
+                                Muet
+                            </button>
+                            <button id="sound-test-btn" type="button" class="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 py-1 px-2 rounded-lg bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 transition-colors">
+                                Tester 🔔
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dark / Light Theme Toggle -->
+                <button id="theme-toggle" class="p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 transition-all active:scale-90 flex items-center justify-center text-sm shadow-sm" title="Basculer le mode sombre / clair">
+                    <span class="dark:hidden">🌙</span>
+                    <span class="hidden dark:inline">☀️</span>
+                </button>
+
+                <!-- Print Button -->
+                <button id="print-toggle-btn" onclick="window.print()" class="p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/60 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 transition-all active:scale-90 flex items-center justify-center text-sm shadow-sm" title="Imprimer ou enregistrer en PDF">
+                    🖨️
+                </button>
+            </div>
+        </header>
+    </div>
+  
+
+    <!-- Dynamic Main Application Area with dedicated screen containers -->
+    <main id="app-root" class="flex-grow flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 max-w-6xl w-full mx-auto relative z-10">
+        <div id="screen-selection" class="w-full"></div>
+        <div id="screen-quiz" class="w-full hidden"></div>
+        <div id="screen-flashcards" class="w-full hidden"></div>
+        <div id="screen-test-loading" class="w-full hidden"></div>
+        <div id="screen-test-countdown" class="w-full hidden"></div>
+        <div id="screen-test" class="w-full hidden"></div>
+        <div id="screen-summary" class="w-full hidden"></div>
+    </main>
+
+    <!-- Global Image Zoom / Lightbox Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[30000] hidden items-center justify-center p-4 transition-all duration-200" onclick="hideImg()">
+        <div class="relative max-w-4xl max-h-[90vh] bg-white dark:bg-slate-900 rounded-3xl p-3 shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col items-center" onclick="event.stopPropagation()">
+            <button onclick="hideImg()" class="absolute top-4 right-4 p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 transition-transform active:scale-90 font-bold z-10" title="Fermer">
+                ✕
+            </button>
+            <img id="lightbox-img" src="" class="max-w-full max-h-[80vh] object-contain rounded-2xl" alt="Image Agrandie" />
+        </div>
+    </div>
+
+    <!-- 3D Interactive Gallery Modal -->
+    <div id="gallery-3d-modal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-xl z-[40000] hidden flex-col items-center justify-between p-3 sm:p-6 transition-all duration-300 opacity-0 select-none overflow-hidden" onclick="close3DGallery()">
+        <!-- Top Bar: Counter, Title & Close Button -->
+        <div class="w-full max-w-5xl flex items-center justify-between z-20" onclick="event.stopPropagation()">
+            <div class="flex items-center gap-3">
+                <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-blue-400 bg-blue-950/80 px-3 py-1 rounded-full border border-blue-800/80 flex items-center gap-1.5 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                    <span>Galerie 3D</span>
+                </span>
+                <span id="gallery-3d-counter" class="text-xs sm:text-sm font-black font-mono text-slate-300 bg-white/10 px-3 py-1 rounded-full border border-white/10">
+                    1 / 1
+                </span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="close3DGallery()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition-all hover:scale-105 active:scale-95 border border-white/15 flex items-center gap-1.5 shadow-lg" title="Fermer (Échap)">
+                    <span>✕</span>
+                    <span class="hidden sm:inline">Fermer</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Center Stage: Prev Button, 3D Tilt Image Card, Next Button -->
+        <div class="w-full flex-1 flex items-center justify-center relative my-2 z-10" onclick="event.stopPropagation()">
+            <button 
+                id="gallery-3d-prev-btn" 
+                onclick="prevGallery3D()" 
+                class="absolute left-2 sm:left-6 z-30 p-3 sm:p-4 rounded-full bg-white/10 hover:bg-white/25 active:scale-90 text-white backdrop-blur-md border border-white/20 shadow-2xl transition-all duration-200 group"
+                title="Photo précédente (←)"
+            >
+                <svg class="w-6 h-6 sm:w-8 sm:h-8 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+
+            <div class="gallery-3d-viewport w-full max-w-3xl flex items-center justify-center px-8 sm:px-16" id="gallery-3d-touch-zone">
+                <div id="gallery-3d-card" class="gallery-3d-card relative max-h-[68vh] rounded-3xl overflow-hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)] border-2 border-white/20 bg-slate-900 flex items-center justify-center cursor-grab active:cursor-grabbing">
+                    <img id="gallery-3d-img" src="" class="max-w-full max-h-[65vh] w-auto h-auto object-contain rounded-3xl pointer-events-none select-none" alt="Photo galerie 3D" />
+                </div>
+            </div>
+
+            <button 
+                id="gallery-3d-next-btn" 
+                onclick="nextGallery3D()" 
+                class="absolute right-2 sm:right-6 z-30 p-3 sm:p-4 rounded-full bg-white/10 hover:bg-white/25 active:scale-90 text-white backdrop-blur-md border border-white/20 shadow-2xl transition-all duration-200 group"
+                title="Photo suivante (→)"
+            >
+                <svg class="w-6 h-6 sm:w-8 sm:h-8 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <!-- Bottom Thumbnails Strip -->
+        <div class="w-full max-w-4xl z-20 flex flex-col items-center gap-2" onclick="event.stopPropagation()">
+            <div id="gallery-3d-thumbnails" class="flex items-center justify-center gap-2 max-w-full overflow-x-auto p-1.5 scrollbar-thin"></div>
+            <div class="text-[11px] text-slate-400 font-medium text-center select-none flex items-center gap-2">
+                <span>💡 Naviguez avec les flèches ⬅️ ➡️ ou faites glisser l'écran</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Popup Modal (Displayed automatically on startup) -->
+    
+    <!-- Welcome Popup Modal (Displayed on initial HTML load) -->
+    <div id="welcome-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[10000] flex items-center justify-center p-3 sm:p-6 overflow-y-auto font-sans" dir="rtl">
+        <div class="max-w-2xl w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative my-auto flex flex-col gap-6 text-slate-800 dark:text-slate-100 text-right animate-fadeIn">
+            
+            <!-- Top Close Button (for when user reopens popup) -->
+            <button 
+                type="button" 
+                onclick="closeWelcomeModalAndStartGame()" 
+                class="absolute top-4 left-4 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 transition-all hover:scale-105 active:scale-95 z-10" 
+                title="Fermer"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <!-- Header: Logo & Institution Name -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800/80 pb-5 text-center sm:text-right">
+                <div class="flex items-center gap-4">
+                    
+                        <img src="images/logo.png" alt="Logo" class="w-16 h-16 sm:w-20 sm:h-20 object-contain rounded-2xl bg-slate-50 dark:bg-slate-950 p-2 border border-slate-200 dark:border-slate-800 shadow-sm shrink-0 cursor-pointer hover:scale-105 transition-transform" onclick="zoomImg('images/logo.png')" />
+                    
+                    <div class="flex flex-col">
+                        <span class="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400">مرحباً بكم في</span>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-tight">
+                            L&#039;espoir collège et lycée privés 
+                        </h2>
+                    </div>
+                </div>
+                <div class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 text-xs font-bold shrink-0 flex items-center gap-1.5 ml-8 sm:ml-0">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>جاهز للعب!</span>
+                </div>
+            </div>
+
+            <!-- Welcome Message for Children in Arabic -->
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/30 border-2 border-amber-200/80 dark:border-amber-800/60 p-5 rounded-2xl text-center shadow-sm relative overflow-hidden">
+                <p class="text-base sm:text-lg font-bold text-amber-950 dark:text-amber-100 leading-relaxed font-sans" dir="rtl">
+                    "Bienvenue !  Chaque question est une étape de plus vers ta réussite : donne le meilleur de toi-même"
+                </p>
+            </div>
+
+            <!-- Animated Dynamic Looping Gallery Marquee (If galleryImages exist) -->
+            
+    <div class="flex flex-col gap-2 w-full select-none" dir="ltr" style="direction: ltr !important; text-align: left !important;">
+        <div class="flex items-center justify-between text-xs font-black uppercase text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span>معرض الصور والأنشطة / Galerie Photos</span>
+            </span>
+        </div>
+        <!-- Continuous Looping Infinite Marquee Track (All photos 1..N..1..N) -->
+        <div class="gallery-marquee-container rounded-2xl bg-slate-50 dark:bg-slate-800/40 p-2.5 border border-slate-200 dark:border-slate-700/80 shadow-inner" dir="ltr" style="direction: ltr !important;">
+            <div class="gallery-marquee-track" style="animation-duration: 44.8s; direction: ltr !important;">
+                
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(0)"
+                            title="Photo 1 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_1.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 1" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(1)"
+                            title="Photo 2 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_2.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 2" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(2)"
+                            title="Photo 3 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_3.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 3" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(3)"
+                            title="Photo 4 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_4.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 4" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(4)"
+                            title="Photo 5 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_5.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 5" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(5)"
+                            title="Photo 6 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_6.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 6" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(6)"
+                            title="Photo 7 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_7.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 7" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(7)"
+                            title="Photo 8 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_8.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 8" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(0)"
+                            title="Photo 1 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_1.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 1" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(1)"
+                            title="Photo 2 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_2.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 2" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(2)"
+                            title="Photo 3 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_3.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 3" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(3)"
+                            title="Photo 4 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_4.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 4" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(4)"
+                            title="Photo 5 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_5.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 5" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(5)"
+                            title="Photo 6 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_6.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 6" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(6)"
+                            title="Photo 7 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_7.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 7" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(7)"
+                            title="Photo 8 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_8.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 8" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(0)"
+                            title="Photo 1 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_1.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 1" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(1)"
+                            title="Photo 2 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_2.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 2" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(2)"
+                            title="Photo 3 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_3.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 3" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(3)"
+                            title="Photo 4 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_4.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 4" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(4)"
+                            title="Photo 5 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_5.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 5" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(5)"
+                            title="Photo 6 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_6.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 6" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(6)"
+                            title="Photo 7 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_7.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 7" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(7)"
+                            title="Photo 8 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_8.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 8" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(0)"
+                            title="Photo 1 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_1.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 1" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(1)"
+                            title="Photo 2 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_2.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 2" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(2)"
+                            title="Photo 3 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_3.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 3" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(3)"
+                            title="Photo 4 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_4.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 4" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(4)"
+                            title="Photo 5 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_5.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 5" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(5)"
+                            title="Photo 6 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_6.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 6" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(6)"
+                            title="Photo 7 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_7.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 7" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+                        <div 
+                            class="shrink-0 w-32 h-24 sm:w-40 sm:h-28 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md hover:shadow-xl hover:scale-105 hover:border-blue-500 transition-all duration-300 cursor-pointer bg-slate-200 dark:bg-slate-800 relative group" 
+                            onclick="open3DGallery(7)"
+                            title="Photo 8 / 8 - Voir en 3D"
+                        >
+                            <img src="images/gallery_8.jpg" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Photo 8" />
+                            
+                            <!-- Hover Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-2">
+                                <span class="text-[10px] text-white font-extrabold flex items-center gap-1 bg-blue-600/95 px-2.5 py-0.5 rounded-md shadow-md">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                                    <span>Plein écran</span>
+                                </span>
+                            </div>
+                        </div>
+                    
+            </div>
+        </div>
+    </div>
+  
+
+            <!-- Access Map / Plan d'Accès Image (ONLY displayed if user added it) -->
+            
+
+            <!-- Contact & Social Media Grid -->
+            
+                <div class="flex flex-col gap-2">
+                    <span class="text-xs font-black uppercase text-slate-400">تواصل معنا / Réseaux & Contact</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        
+                        <!-- WhatsApp / Phone (Green WhatsApp color) -->
+                        
+                            <a href="https://wa.me/21697466927" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 p-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-black text-xs shadow-md transition-all hover:scale-[1.02] active:scale-95" dir="ltr">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                                <span>+21697466927</span>
+                            </a>
+                        
+
+                        <!-- Facebook (Facebook Blue) -->
+                        
+                            <a href="https://www.facebook.com/ESPOIR.college.et.lycee/?locale=fr_FR" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 p-3 rounded-xl bg-[#1877F2] hover:bg-[#166fe5] text-white font-black text-xs shadow-md transition-all hover:scale-[1.02] active:scale-95">
+                                <span>فيسبوك / Facebook</span>
+                            </a>
+                        
+
+                        <!-- Instagram (Instagram Gradient) -->
+                        
+
+                        <!-- TikTok (TikTok Black) -->
+                        
+
+                        <!-- Google Maps (Maps Blue) -->
+                        
+                            <a href="https://maps.app.goo.gl/VyPbqWgYx7ciHEuP7" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 p-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs shadow-md transition-all hover:scale-[1.02] active:scale-95">
+                                <span>🗺️ Google Maps</span>
+                            </a>
+                        
+
+                    </div>
+                </div>
+            
+
+            <!-- Start Game Button ("commencer le jeu") -->
+            <div class="pt-2">
+                <button 
+                    id="btn-start-game" 
+                    onclick="closeWelcomeModalAndStartGame()" 
+                    class="w-full py-4 sm:py-5 bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-600 hover:from-emerald-600 hover:to-blue-700 text-white rounded-2xl font-black text-lg sm:text-xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-3 tracking-wide cursor-pointer"
+                >
+                    <span class="text-2xl animate-bounce">🎮</span>
+                    <span>Commencer le jeu / ابدأ اللعبة</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+  
+
+    <!-- Background Music Audio Element -->
+    <audio id="bg-music" loop preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
