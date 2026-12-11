@@ -1,0 +1,492 @@
+
+    
+    .aurora-scene {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background-color: #09071a;
+        z-index: 0;
+        pointer-events: none;
+        display: none;
+    }
+    .aurora-scene.is-active {
+        display: block;
+    }
+    .aurora-scene canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+    @keyframes questionCardQuick {
+        0% {
+            opacity: 0.25;
+            transform: translate3d(0, 14px, 0) scale(0.96);
+        }
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+    }
+    .animate-question-quick {
+        animation: questionCardQuick 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+    }
+  
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .animate-fadeIn { 
+        animation: fadeIn 0.4s ease-out forwards; 
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+        transform: translate3d(0, 0, 0);
+    }
+    .animate-slideUp { 
+        animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+        transform: translate3d(0, 0, 0);
+    }
+    body { 
+        transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1); 
+        backface-visibility: hidden;
+    }
+    
+    .card-flip { 
+        perspective: 1000px; 
+        height: 320px; 
+        will-change: transform;
+        backface-visibility: hidden;
+        transform: translate3d(0, 0, 0);
+    }
+    .card-inner { 
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); 
+        transform-style: preserve-3d; 
+        cursor: pointer; 
+        position: relative; 
+        width: 100%; 
+        height: 100%; 
+        will-change: transform;
+        backface-visibility: hidden;
+        transform: translate3d(0, 0, 0);
+    }
+    .card-inner.is-flipped { transform: rotateY(180deg) translate3d(0, 0, 0); }
+    .card-front, .card-back { 
+        backface-visibility: hidden; 
+        -webkit-backface-visibility: hidden;
+        position: absolute; 
+        top: 0; 
+        left: 0; 
+        width: 100%; 
+        height: 100%; 
+        display: flex; 
+        flex-direction: column; 
+        justify-content: center; 
+        align-items: center; 
+        padding: 2rem; 
+        border-radius: 2.5rem; 
+        will-change: transform, opacity;
+        transform: translate3d(0, 0, 0);
+    }
+    .card-back { transform: rotateY(180deg) translate3d(0, 0, 0); }
+
+    /* Aurora-active header contrast styles */
+    body.aurora-active #html-header-wrapper h1 {
+        color: #93c5fd;
+        text-shadow: 0 2px 12px rgba(9, 7, 26, 0.7);
+    }
+    body.aurora-active #html-header-wrapper #header-desc {
+        color: rgba(226, 232, 240, 0.8);
+    }
+    body.aurora-active #html-header-wrapper header,
+    body.aurora-active #html-header-wrapper .pre-header-bar {
+        border-color: rgba(255, 255, 255, 0.14);
+    }
+    body.aurora-active #html-header-wrapper .pre-header-inst-name {
+        color: rgba(226, 232, 240, 0.88);
+    }
+
+    /* Sleek Music Control Group & Buttons */
+    .music-control-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 16px;
+        background: rgba(241, 245, 249, 0.92);
+        border: 1px solid rgba(203, 213, 225, 0.7);
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+    html.dark .music-control-group,
+    body.aurora-active .music-control-group {
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 4px 16px rgba(2, 6, 23, 0.35);
+    }
+    .music-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #334155;
+        cursor: pointer;
+        transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .music-btn:hover {
+        background: rgba(255, 255, 255, 0.95);
+        color: #4f46e5;
+        border-color: rgba(99, 102, 241, 0.18);
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .music-btn:active {
+        transform: scale(0.9);
+    }
+    html.dark .music-btn,
+    body.aurora-active .music-btn {
+        color: #e2e8f0;
+    }
+    html.dark .music-btn:hover,
+    body.aurora-active .music-btn:hover {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.18);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+    .music-btn-toggle.is-playing {
+        background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.22);
+        box-shadow: 0 4px 14px rgba(99, 102, 241, 0.38);
+    }
+    .music-btn-toggle.is-playing:hover {
+        background: linear-gradient(135deg, #4f46e5 0%, #db2777 100%);
+        color: #ffffff;
+        box-shadow: 0 6px 18px rgba(236, 72, 153, 0.42);
+    }
+    .music-track-pill {
+        font-size: 10px;
+        font-weight: 700;
+        color: #475569;
+        padding: 0 8px 0 4px;
+        max-width: 96px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        letter-spacing: 0.01em;
+    }
+    html.dark .music-track-pill,
+    body.aurora-active .music-track-pill {
+        color: #cbd5e1;
+    }
+
+    /* 10 Dark Flashcard Themes */
+    .card-flip.fc-themed {
+        perspective: 1100px;
+        height: 320px;
+    }
+    .card-flip.fc-themed .card-inner {
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        border-radius: 20px;
+    }
+    .card-flip.fc-themed .card-front,
+    .card-flip.fc-themed .card-back {
+        border-radius: 20px;
+        padding: 22px 24px;
+        justify-content: space-between;
+        align-items: stretch;
+        overflow: hidden;
+    }
+    .fc-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        flex-shrink: 0;
+    }
+    .fc-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+    }
+    .fc-num {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        font-weight: 500;
+        opacity: 0.55;
+    }
+    .fc-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: auto 0;
+        width: 100%;
+        text-align: center;
+    }
+    .fc-footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        width: 100%;
+        flex-shrink: 0;
+    }
+    .fc-hint {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.62;
+    }
+
+    /* 1. Rouge Grenat (Dégradé sombre) */
+    .fc-s1 .card-front, .fc-s1 .card-back {
+        background: linear-gradient(145deg, #2D0910 0%, #140407 100%);
+        border: 1px solid rgba(244, 63, 94, 0.24);
+        box-shadow: 0 12px 32px rgba(20, 4, 7, 0.65);
+        color: #FFF1F2;
+    }
+    .fc-s1 .fc-badge { background: rgba(244, 63, 94, 0.18); color: #FDA4AF; }
+
+    /* 2. Rouge Rubis Brûlé (Chaud) */
+    .fc-s2 .card-front, .fc-s2 .card-back {
+        background: linear-gradient(150deg, #33100E 0%, #190706 100%);
+        border: 1px solid rgba(248, 113, 113, 0.24);
+        box-shadow: 0 12px 32px rgba(25, 7, 6, 0.65);
+        color: #FEF2F2;
+    }
+    .fc-s2 .fc-badge { background: rgba(248, 113, 113, 0.18); color: #FCA5A5; }
+
+    /* 3. Bleu Cobalt Profond */
+    .fc-s3 .card-front, .fc-s3 .card-back {
+        background: linear-gradient(145deg, #0B1B3B 0%, #050D1E 100%);
+        border: 1px solid rgba(96, 165, 250, 0.24);
+        box-shadow: 0 12px 32px rgba(5, 13, 30, 0.65);
+        color: #EFF6FF;
+    }
+    .fc-s3 .fc-badge { background: rgba(96, 165, 250, 0.18); color: #93C5FD; }
+
+    /* 4. Bleu Pétrole Nuit */
+    .fc-s4 .card-front, .fc-s4 .card-back {
+        background: linear-gradient(155deg, #072230 0%, #041118 100%);
+        border: 1px solid rgba(56, 189, 248, 0.22);
+        box-shadow: 0 12px 32px rgba(4, 17, 24, 0.65);
+        color: #F0F9FF;
+    }
+    .fc-s4 .fc-badge { background: rgba(56, 189, 248, 0.18); color: #7DD3FC; }
+
+    /* 5. Bleu Saphir (Halo radial) */
+    .fc-s5 .card-front, .fc-s5 .card-back {
+        background:
+            radial-gradient(circle at 84% 16%, rgba(59, 130, 246, 0.24) 0%, transparent 52%),
+            #071022;
+        border: 1px solid rgba(96, 165, 250, 0.24);
+        box-shadow: 0 12px 32px rgba(7, 16, 34, 0.65);
+        color: #EFF6FF;
+    }
+    .fc-s5 .fc-badge { background: rgba(59, 130, 246, 0.2); color: #93C5FD; }
+
+    /* 6. Vert Sapin Sombre */
+    .fc-s6 .card-front, .fc-s6 .card-back {
+        background: linear-gradient(145deg, #082416 0%, #03110A 100%);
+        border: 1px solid rgba(74, 222, 128, 0.22);
+        box-shadow: 0 12px 32px rgba(3, 17, 10, 0.65);
+        color: #F0FDF4;
+    }
+    .fc-s6 .fc-badge { background: rgba(74, 222, 128, 0.16); color: #86EFAC; }
+
+    /* 7. Vert Olive Nocturne */
+    .fc-s7 .card-front, .fc-s7 .card-back {
+        background: linear-gradient(150deg, #132613 0%, #091209 100%);
+        border: 1px solid rgba(163, 230, 53, 0.22);
+        box-shadow: 0 12px 32px rgba(9, 18, 9, 0.65);
+        color: #F7FEE7;
+    }
+    .fc-s7 .fc-badge { background: rgba(163, 230, 53, 0.16); color: #BEF264; }
+
+    /* 8. Vert Émeraude Abysse (Halo) */
+    .fc-s8 .card-front, .fc-s8 .card-back {
+        background:
+            radial-gradient(circle at 16% 84%, rgba(16, 185, 129, 0.22) 0%, transparent 52%),
+            #051614;
+        border: 1px solid rgba(52, 211, 153, 0.22);
+        box-shadow: 0 12px 32px rgba(5, 22, 20, 0.65);
+        color: #ECFDF5;
+    }
+    .fc-s8 .fc-badge { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; }
+
+    /* 9. Violet Aubergine Profond */
+    .fc-s9 .card-front, .fc-s9 .card-back {
+        background: linear-gradient(145deg, #240B36 0%, #10041A 100%);
+        border: 1px solid rgba(192, 132, 252, 0.24);
+        box-shadow: 0 12px 32px rgba(16, 4, 26, 0.65);
+        color: #FAF5FF;
+    }
+    .fc-s9 .fc-badge { background: rgba(192, 132, 252, 0.18); color: #D8B4FE; }
+
+    /* 10. Violet Iris Nuit (Double halo) */
+    .fc-s10 .card-front, .fc-s10 .card-back {
+        background:
+            radial-gradient(circle at 85% 18%, rgba(168, 85, 247, 0.22) 0%, transparent 50%),
+            linear-gradient(150deg, #1D1135 0%, #0D071B 100%);
+        border: 1px solid rgba(167, 139, 250, 0.24);
+        box-shadow: 0 12px 34px rgba(13, 7, 27, 0.65);
+        color: #F5F3FF;
+    }
+    .fc-s10 .fc-badge { background: rgba(167, 139, 250, 0.18); color: #C4B5FD; }
+    
+    .custom-shadow { shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1); }
+
+    /* Ultra-fluid GPU-accelerated option buttons styling */
+    button[onclick^="handleAnswer"], button[onclick^="handleTestAnswer"] {
+        will-change: transform, opacity, background-color, border-color, box-shadow;
+        backface-visibility: hidden;
+        transform: translate3d(0, 0, 0);
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                    opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                    background-color 0.15s cubic-bezier(0.16, 1, 0.3, 1), 
+                    border-color 0.15s cubic-bezier(0.16, 1, 0.3, 1), 
+                    box-shadow 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+                    ring 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    button[onclick^="handleAnswer"]:active, button[onclick^="handleTestAnswer"]:active {
+        transform: scale(0.98) translate3d(0, 0, 0);
+    }
+
+    /* Dynamic Gallery Infinite Marquee Loop */
+    @keyframes marqueeLoop {
+        0% { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .gallery-marquee-container {
+        overflow: hidden;
+        position: relative;
+        width: 100%;
+        direction: ltr !important;
+        text-align: left !important;
+        mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    }
+    .gallery-marquee-track {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        gap: 0.85rem;
+        width: max-content;
+        animation: marqueeLoop 30s linear infinite;
+        will-change: transform;
+        direction: ltr !important;
+        text-align: left !important;
+    }
+    .gallery-marquee-container:hover .gallery-marquee-track,
+    .gallery-marquee-container:active .gallery-marquee-track {
+        animation-play-state: paused;
+    }
+
+    /* 3D Gallery Lightbox & Perspective Engine */
+    .gallery-3d-viewport {
+        perspective: 1200px;
+        perspective-origin: center center;
+    }
+    .gallery-3d-card {
+        transform-style: preserve-3d;
+        will-change: transform, opacity;
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+    .gallery-3d-card.entering-next {
+        animation: enterNext3D 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .gallery-3d-card.entering-prev {
+        animation: enterPrev3D 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes enterNext3D {
+        0% { 
+            transform: perspective(1200px) rotateY(65deg) translateZ(-160px) scale(0.8); 
+            opacity: 0; 
+        }
+        100% { 
+            transform: perspective(1200px) rotateY(0deg) translateZ(0px) scale(1); 
+            opacity: 1; 
+        }
+    }
+    @keyframes enterPrev3D {
+        0% { 
+            transform: perspective(1200px) rotateY(-65deg) translateZ(-160px) scale(0.8); 
+            opacity: 0; 
+        }
+        100% { 
+            transform: perspective(1200px) rotateY(0deg) translateZ(0px) scale(1); 
+            opacity: 1; 
+        }
+    }
+    @keyframes modalZoom3DIn {
+        0% {
+            transform: perspective(1000px) rotateX(15deg) scale(0.75);
+            opacity: 0;
+        }
+        100% {
+            transform: perspective(1000px) rotateX(0deg) scale(1);
+            opacity: 1;
+        }
+    }
+    .animate-3d-zoom-in {
+        animation: modalZoom3DIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* Compact training controls mode (Quiz Classic / Test Chrono) */
+    #html-header-wrapper.training-controls-mode .pre-header-bar,
+    #html-header-wrapper.training-controls-mode #header-title-block,
+    #html-header-wrapper.training-controls-mode #print-toggle-btn {
+        display: none !important;
+    }
+    #html-header-wrapper.training-controls-mode header {
+        justify-content: flex-end;
+        margin-bottom: 0;
+        padding-top: 0.75rem;
+        padding-bottom: 0.25rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        border-bottom-color: transparent !important;
+    }
+    @media (min-width: 640px) {
+        #html-header-wrapper.training-controls-mode header {
+            padding-top: 1rem;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+    }
+    @media (max-width: 639px) {
+        #html-header-wrapper.training-controls-mode .music-track-pill {
+            max-width: 68px;
+        }
+    }
+  
+
+
+    /* Styles for image export and elements */
+    #image-export-wrapper {
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    @media print {
+        .aurora-scene { display: none !important; }
+    }
+  
